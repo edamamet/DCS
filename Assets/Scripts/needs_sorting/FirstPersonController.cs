@@ -4,6 +4,7 @@ using DCS.Gameplay;
 public class FirstPersonController : MonoBehaviour {
     [SerializeField] GameSystems game;
     [SerializeField] CharacterController characterController;
+    [SerializeField] SpawnTeleporter spawn;
 
     [SerializeField] float moveSpeed;
     [SerializeField] float mouseSensitivity;
@@ -15,6 +16,14 @@ public class FirstPersonController : MonoBehaviour {
     void Start() {
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+
+        if (spawn) {
+            transform.position = spawn.SpawnPosition;
+            cameraRotation = new(
+                0,
+                spawn.SpawnRotation.eulerAngles.y
+            );
+        }
     }
 
     void Update() {
