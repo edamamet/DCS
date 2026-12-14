@@ -18,12 +18,17 @@ public class FirstPersonController : MonoBehaviour {
         Cursor.visible = false;
 
         if (spawn) {
-            transform.position = spawn.SpawnPosition;
-            cameraRotation = new(
-                0,
-                spawn.SpawnRotation.eulerAngles.y
-            );
+            Teleport(spawn.SpawnPosition, spawn.SpawnRotation);
         }
+    }
+
+    public void Teleport(Vector3 position, Quaternion rotation) {
+        // CharacterController overwrites direct position changes while enabled
+        characterController.enabled = false;
+        transform.position = position;
+        characterController.enabled = true;
+
+        cameraRotation = new(0, rotation.eulerAngles.y);
     }
 
     void Update() {
