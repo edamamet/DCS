@@ -16,8 +16,7 @@ public class Interactor : MonoBehaviour {
     void Update() {
         PollInteraction();
         if (currentTarget) {
-            float distance = (currentTarget.transform.position - transform.position).magnitude;
-            text.text = $"{currentTarget.name} ({distance})";
+            text.text = $"{currentTarget.name}\n[E] Interact";
         } else {
             text.text = "";
         }
