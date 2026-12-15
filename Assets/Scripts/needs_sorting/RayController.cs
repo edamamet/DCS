@@ -7,6 +7,7 @@ public class RayController : MonoBehaviour {
     [SerializeField] GameSystems game;
     [SerializeField] Interactable interactable;
     [SerializeField] DialoguePanel panel;
+    [SerializeField] Animator animator;
     [SerializeField] string beatId = "greet";
 
     void OnEnable() {
@@ -21,6 +22,7 @@ public class RayController : MonoBehaviour {
         game.Input.DisablePlayerLayer();
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
+        animator.SetBool("Talking", true);
 
         Beat beat = BeatRegistry.GetBeat(beatId);
         panel.Show(
@@ -36,6 +38,7 @@ public class RayController : MonoBehaviour {
         game.Input.EnablePlayerLayer();
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
+        animator.SetBool("Talking", false);
 
         var entry = game.Choose(beat, option);
         panel.Hide();

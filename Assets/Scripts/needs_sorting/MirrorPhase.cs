@@ -11,6 +11,7 @@ public class MirrorPhase : MonoBehaviour {
     [SerializeField] Transform raySeat;
     [SerializeField] GameObject rayNpc;
     [SerializeField] GameObject sarahNpc;
+    [SerializeField] Animator sarahAnimator;
     [SerializeField] TMP_Text subtitle;
 
     [SerializeField] string triggerBeatId = "greet";
@@ -43,12 +44,19 @@ public class MirrorPhase : MonoBehaviour {
 
         rayNpc.SetActive(false);
         sarahNpc.SetActive(true);
-        player.Teleport(raySeat.position, raySeat.rotation);
+        // feet on the floor under the seat, the seated head height does the rest
+        player.Sit(new Vector3(raySeat.position.x, 0, raySeat.position.z), raySeat.rotation);
 
         foreach (var entry in game.ChoiceLog.Entries) {
-            Option option = BeatRegistry.GetOption(entry.OptionId);
-            subtitle.text = option.SarahLine;
+            Beat beat = BeatRegistry.GetBeat(entry.BeatId);
+            subtitle.text = $"Ray: {beat.RayOpeningLine}";
             yield return new WaitForSeconds(secondsPerLine);
+
+            Option option = BeatRegistry.GetOption(entry.OptionId);
+            subtitle.text = $"Sarah: {option.SarahLine}";
+            sarahAnimator.SetBool("Talking", true);
+            yield return new WaitForSeconds(secondsPerLine);
+            sarahAnimator.SetBool("Talking", false);
         }
 
         subtitle.text = "";

@@ -10,8 +10,10 @@ public class FirstPersonController : MonoBehaviour {
     [SerializeField] float mouseSensitivity;
 
     [SerializeField] Transform head;
+    [SerializeField] float seatedHeadHeight = 1.2f;
 
     Vector2 cameraRotation;
+    bool seated;
 
     void Start() {
         Cursor.lockState = CursorLockMode.Locked;
@@ -31,6 +33,15 @@ public class FirstPersonController : MonoBehaviour {
         cameraRotation = new(0, rotation.eulerAngles.y);
     }
 
+    public void Sit(Vector3 position, Quaternion rotation) {
+        Teleport(position, rotation);
+
+        // look only while seated, and no CharacterController so the chair can't push us around
+        characterController.enabled = false;
+        head.localPosition = new(head.localPosition.x, seatedHeadHeight, head.localPosition.z);
+        seated = true;
+    }
+
     void Update() {
         Vector2 look = game.Input.GetAndConsumeLook();
         look *= mouseSensitivity;
@@ -44,6 +55,10 @@ public class FirstPersonController : MonoBehaviour {
         }
         transform.localRotation = Quaternion.Euler(0, cameraRotation.y, 0);
         head.localRotation = Quaternion.Euler(cameraRotation.x, 0, 0);
+
+        if (seated) {
+            return;
+        }
 
         Vector3 input = new(game.Input.Move.x, 0, game.Input.Move.y);
         Vector3 move = transform.TransformDirection(input);
